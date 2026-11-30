@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{%- if page.tema -%}
+  {%- assign artigos = site.posts | where: "categoria", page.tema -%}
+{%- else -%}
+  {%- assign artigos = site.posts -%}
+{%- endif -%}
+<header class="tema-topo">
+  <h1>{{ page.title }}</h1>
+  {%- if page.resumo %}<p>{{ page.resumo }}</p>{% endif %}
+</header>
+{%- if artigos.size > 0 %}
+<div class="grade grade-tema">
+  {%- for a in artigos %}{% include cartao.html artigo=a %}{% endfor %}
+</div>
+{%- else %}
+<p class="vazio">Ainda não há artigos aqui. Enquanto isso, veja os <a href="{{ '/' | relative_url }}">mais recentes</a>.</p>
+{%- endif %}

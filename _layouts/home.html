@@ -1,56 +1,44 @@
 ---
 layout: default
 ---
-{%- assign especime = site.especimes | sort: "numero" | last -%}
+{%- assign destaque = site.posts | where: "destaque", true | first -%}
+{%- unless destaque %}{% assign destaque = site.posts.first %}{% endunless -%}
+
 <section class="abertura">
-  <div class="abertura-texto">
-    <h1>{{ site.description }}</h1>
-    {{ content }}
+  <h1>{{ site.description }}</h1>
+  <div class="abertura-pe">
+    <div class="abertura-texto">{{ content }}</div>
+    <p class="estudando">Estudando agora:<br><span>{{ site.data.agora.itens | map: "texto" | join: " · " }}</span></p>
   </div>
-  {%- if especime %}{% include especime.html especime=especime %}{% endif %}
 </section>
 
-<section class="agora" aria-labelledby="agora-t">
-  <div>
-    <h2 id="agora-t">Neste momento</h2>
-    <p>Atualizado em {% include data.html data=site.data.agora.atualizado formato="longo" %}</p>
-  </div>
-  <dl>
-    {%- for item in site.data.agora.itens %}
-    <div>
-      <dt>{{ item.rotulo }}</dt>
-      <dd>{{ item.texto }}</dd>
-    </div>
-    {%- endfor %}
-  </dl>
-</section>
+{%- if destaque %}
+<a class="destaque" href="{{ destaque.url | relative_url }}">
+  <span class="destaque-capa capa--{{ destaque.capa.cor | default: 'coral' }}">
+    <span class="destaque-palavra" aria-hidden="true">{{ destaque.capa.texto }}</span>
+    {%- if destaque.mensagem %}<span class="bolha">{{ destaque.mensagem }}</span>{% endif %}
+  </span>
+  <span class="destaque-texto">
+    <span class="destaque-meta">{{ destaque.categoria }}, leitura de {% include leitura.html artigo=destaque %}</span>
+    <span class="destaque-titulo">{{ destaque.title }}</span>
+    {%- if destaque.resumo %}<span class="destaque-resumo">{{ destaque.resumo }}</span>{% endif %}
+  </span>
+</a>
+{%- endif %}
 
-<section class="secao" aria-labelledby="notas-t">
+{%- if site.posts.size > 1 %}
+<section class="secao" aria-labelledby="mais-t">
   <div class="secao-topo">
-    <h2 id="notas-t">Notas</h2>
-    {%- if site.posts.size > 5 %}<a href="{{ '/notas/' | relative_url }}">Ver todas as notas</a>{% endif %}
+    <h2 id="mais-t">Mais para ler</h2>
+    {%- if site.posts.size > 9 %}<a href="{{ '/artigos/' | relative_url }}">Todos os artigos</a>{% endif %}
   </div>
-  {% assign recentes = site.posts | slice: 0, 5 %}
-  {% include lista-notas.html notas=recentes %}
-</section>
-
-{% include micro.html %}
-
-<section class="secao" aria-labelledby="fichas-t">
-  <div class="secao-topo">
-    <div>
-      <h2 id="fichas-t">Fichas</h2>
-      <p>Um conceito por vez, em poucas linhas.</p>
-    </div>
-    <a href="{{ '/fichas/' | relative_url }}">Ver todas as fichas</a>
-  </div>
-  <dl class="fichas">
-    {%- assign fichas = site.fichas | sort: "title" -%}
-    {%- for f in fichas limit: 6 %}
-    <div>
-      <dt><a href="{{ f.url | relative_url }}">{{ f.title }}</a></dt>
-      <dd>{{ f.resumo }}</dd>
-    </div>
+  <div class="grade">
+    {%- assign n = 0 -%}
+    {%- for a in site.posts -%}
+      {%- if a.url == destaque.url or n >= 8 %}{% continue %}{% endif -%}
+      {%- assign n = n | plus: 1 -%}
+      {% include cartao.html artigo=a %}
     {%- endfor %}
-  </dl>
+  </div>
 </section>
+{%- endif %}

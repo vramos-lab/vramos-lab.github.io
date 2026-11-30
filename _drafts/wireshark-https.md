@@ -1,12 +1,12 @@
 ---
 title: O que o Wireshark mostra quando você abre um site com HTTPS
-resumo: O conteúdo vai cifrado, mas o nome do site aparece logo no primeiro pacote.
 categoria: Laboratório
+resumo: O conteúdo vai cifrado, mas o nome do site aparece logo no primeiro pacote.
+capa: { texto: TLS, cor: azul }
 ambiente: Feito no Debian 13, com Wireshark.
-tags: [redes, Wireshark, TLS]
-fichas: [handshake-tcp]
 margem:
   - SNI significa Server Name Indication. Existe uma versão cifrada, o ECH, mas ela ainda é pouco adotada.
+relacionados: [handshake-tcp]
 fontes:
   - Kurose e Ross, *Redes de Computadores e a Internet*, capítulo 3, sobre a camada de transporte.
 ---

@@ -1,0 +1,6 @@
+{%- assign a = include.artigo -%}
+<a class="cartao" href="{{ a.url | relative_url }}">
+  <span class="capa capa--{{ a.capa.cor | default: 'lilas' }}" aria-hidden="true">{{ a.capa.texto | default: '?' }}</span>
+  <span class="cartao-tema">{{ a.categoria }}</span>
+  <span class="cartao-titulo">{{ a.title }}</span>
+</a>

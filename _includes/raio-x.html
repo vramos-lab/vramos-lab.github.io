@@ -1,0 +1,17 @@
+{%- assign a = include.artigo -%}
+<figure class="raio-x">
+  <div class="raio-x-msg">
+    {%- if a.mensagem_origem %}<p class="raio-x-origem">{{ a.mensagem_origem }}</p>{% endif %}
+    <p class="bolha">{{ a.mensagem }}</p>
+  </div>
+  {%- if a.sinais %}
+  <figcaption>
+    <p class="raio-x-total">{{ a.sinais.size }} sinais de golpe</p>
+    <ol>
+      {%- for s in a.sinais %}
+      <li><b>{{ s.nome }}</b> {{ s.texto }}</li>
+      {%- endfor %}
+    </ol>
+  </figcaption>
+  {%- endif %}
+</figure>

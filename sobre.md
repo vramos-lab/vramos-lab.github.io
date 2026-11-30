@@ -10,9 +10,9 @@ Em 2026 comecei uma transição para a segurança da informação: uma pós-grad
 
 ## O que você encontra aqui
 
-- **[Espécimes]({{ '/especimes/' | relative_url }}):** golpes comuns, reconstruídos sem dados de ninguém e dissecados sinal por sinal.
-- **[Notas]({{ '/notas/' | relative_url }}):** laboratórios, ensaios e registros de estudo.
-- **[Fichas]({{ '/fichas/' | relative_url }}):** um conceito de segurança por vez, em poucas linhas.
+- **[Golpes]({{ '/golpes/' | relative_url }}):** mensagens e ligações de golpe, reconstruídas sem dados de ninguém e desmontadas sinal por sinal.
+- **[Laboratório]({{ '/laboratorio/' | relative_url }}):** experimentos com Linux, redes e Wireshark.
+- **[Conceitos]({{ '/conceitos/' | relative_url }}):** os termos de segurança digital explicados em poucas linhas.
 
 ## O que você não encontra
 

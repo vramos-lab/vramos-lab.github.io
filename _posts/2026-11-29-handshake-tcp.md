@@ -1,6 +1,9 @@
 ---
-title: Handshake TCP
-resumo: SYN, SYN-ACK e ACK. Os três pacotes que abrem uma conexão antes de qualquer dado passar.
+title: "Handshake TCP: três pacotes antes de qualquer dado"
+date: 2026-11-29 18:00:00 -0300
+categoria: Conceitos
+resumo: SYN, SYN-ACK e ACK. Os três passos que abrem uma conexão.
+capa: { texto: SYN, cor: menta }
 ---
 
 O TCP é o protocolo que garante que os dados cheguem completos e em ordem. Antes de enviar qualquer coisa, os dois lados combinam a conexão em três passos:

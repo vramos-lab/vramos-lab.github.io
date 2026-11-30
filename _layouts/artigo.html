@@ -1,0 +1,64 @@
+---
+layout: default
+---
+{%- assign tema = site.temas | where: "nome", page.categoria | first -%}
+<article class="artigo">
+  <header class="artigo-topo">
+    {%- if tema %}<p class="artigo-tema"><a href="{{ tema.url | relative_url }}">{{ tema.nome }}</a></p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {%- if page.resumo %}<p class="artigo-resumo">{{ page.resumo }}</p>{% endif %}
+    <p class="artigo-meta">{{ site.author.name }}, <time datetime="{{ page.date | date_to_xmlschema }}">{% include data.html data=page.date formato="longo" %}</time>. Leitura de {% include leitura.html artigo=page %}.{% if page.ambiente %} {{ page.ambiente }}{% endif %}</p>
+  </header>
+
+  {%- if page.capa %}
+  <div class="artigo-capa capa--{{ page.capa.cor }}" aria-hidden="true"><span>{{ page.capa.texto }}</span></div>
+  {%- endif %}
+
+  <div class="artigo-corpo">
+    <div class="texto">
+      {%- if page.mensagem %}{% include raio-x.html artigo=page %}{% endif %}
+      {{ content }}
+
+      {%- if page.fontes %}
+      <div class="fontes">
+        <p class="rotulo">{% if page.fontes.size > 1 %}Fontes{% else %}Fonte{% endif %}</p>
+        <ul>
+          {%- for f in page.fontes %}<li>{{ f | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+
+    {%- if page.margem or page.relacionados %}
+    <aside class="margem" aria-label="Notas ao lado do texto">
+      {%- for m in page.margem %}
+      <div class="margem-nota">
+        <p class="rotulo">Nota</p>
+        <p>{{ m }}</p>
+      </div>
+      {%- endfor %}
+      {%- if page.relacionados %}
+      <div>
+        <p class="rotulo">Para entender melhor</p>
+        <ul class="margem-links">
+        {%- for slug in page.relacionados %}
+          {%- assign r = site.posts | where: "slug", slug | first %}
+          {%- if r %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a></li>{% endif %}
+        {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </aside>
+    {%- endif %}
+  </div>
+</article>
+
+{%- assign outros = site.posts | where_exp: "a", "a.url != page.url" -%}
+{%- if outros.size > 0 %}
+<section class="secao" aria-labelledby="mais-t">
+  <div class="secao-topo"><h2 id="mais-t">Mais para ler</h2></div>
+  <div class="grade">
+    {%- for a in outros limit: 4 %}{% include cartao.html artigo=a %}{% endfor %}
+  </div>
+</section>
+{%- endif %}

@@ -1,17 +1,20 @@
 ---
-numero: 1
-title: SMS de falsa central
-resumo: Um alerta de “acesso suspeito” que existe para levar você a uma página falsa ou a uma ligação com o golpista.
-canal: Mensagem de texto
-hora: hoje, 09:14
-mensagem: '<mark>BANCO-ALERTA</mark>: detectamos um acesso suspeito na sua conta. Para evitar o <mark>bloqueio em até 2 horas</mark>, confirme seus dados em <mark>central-cliente-seguro[.]com</mark>'
+title: Anatomia do golpe da falsa central por SMS
+date: 2026-11-29 21:00:00 -0300
+categoria: Golpes
+destaque: true
+resumo: Um alerta de acesso suspeito que existe para levar você a uma página falsa ou a uma ligação com o golpista.
+capa: { texto: SMS, cor: coral }
+mensagem_origem: Mensagem de texto de BANCO-ALERTA
+mensagem: 'Detectamos um acesso suspeito na sua conta. Para evitar o <mark>bloqueio em até 2 horas</mark>, confirme seus dados em <mark>central-cliente-seguro[.]com</mark>'
 sinais:
   - nome: O remetente
-    texto: Pode ser falsificado e cair na mesma conversa das mensagens verdadeiras do banco.
+    texto: pode ser falsificado e cair na mesma conversa das mensagens verdadeiras do banco.
   - nome: O prazo
-    texto: Prazo curto serve para você agir antes de pensar.
+    texto: curto serve para você agir antes de pensar.
   - nome: O endereço
-    texto: Não é o do banco. O [.] impede que vire link clicável, como se faz em análise de segurança.
+    texto: não é o do banco. O [.] impede que vire link clicável, como se faz em análise de segurança.
+relacionados: [engenharia-social, phishing-smishing-vishing]
 ---
 
 Esta mensagem foi reconstruída para estudo. Não reproduz o texto de nenhum caso real, mas segue o roteiro que aparece todos os dias, com pequenas variações.

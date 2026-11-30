@@ -1,0 +1,3 @@
+{%- assign palavras = include.artigo.content | number_of_words -%}
+{%- assign minutos = palavras | plus: 179 | divided_by: 180 | at_least: 1 -%}
+{%- if minutos == 1 -%}1 minuto{%- else -%}{{ minutos }} minutos{%- endif -%}

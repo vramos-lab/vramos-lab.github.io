@@ -1,9 +1,9 @@
-{% include micro.html %}
 <footer class="rodape">
-  <p>Escrito em Markdown e publicado no GitHub Pages.</p>
+  <p class="rodape-nome">vinícius<br>ramos</p>
   <ul>
     {%- if site.links.github != "" %}<li><a href="{{ site.links.github }}">GitHub</a></li>{% endif -%}
-    <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
     {%- if site.links.linkedin != "" %}<li><a href="{{ site.links.linkedin }}">LinkedIn</a></li>{% endif -%}
+    <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+    <li><a href="{{ '/sobre/' | relative_url }}">Sobre</a></li>
   </ul>
 </footer>

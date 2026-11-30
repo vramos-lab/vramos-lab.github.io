@@ -1,5 +1,5 @@
 title: Vinícius Ramos
-description: Segurança digital escrita por quem atende a vítima no dia seguinte ao golpe.
+description: Segurança digital por quem atende a vítima do golpe.
 lang: pt-BR
 locale: pt_BR
 url: https://vramos-lab.github.io
@@ -14,28 +14,25 @@ links:
   github: https://github.com/vramos-lab
   linkedin: ""
 
+# Temas dos artigos: o nome aparece no site, o endereço é a página do tema.
+temas:
+  - nome: Golpes
+    url: /golpes/
+  - nome: Laboratório
+    url: /laboratorio/
+  - nome: Conceitos
+    url: /conceitos/
+
 markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
 
-permalink: /notas/:year/:title/
-
-collections:
-  fichas:
-    output: true
-    permalink: /fichas/:name/
-  especimes:
-    output: true
-    permalink: /especimes/:name/
+permalink: /artigos/:title/
 
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: nota }
-  - scope: { path: "", type: fichas }
-    values: { layout: ficha }
-  - scope: { path: "", type: especimes }
-    values: { layout: especime }
+    values: { layout: artigo }
   - scope: { path: "" }
     values: { layout: pagina }
 

@@ -1,6 +1,10 @@
 ---
-title: Engenharia social
-resumo: Ataque que mira a pessoa, não o sistema. Convence alguém a entregar o acesso por conta própria.
+title: "Engenharia social: o ataque que mira a pessoa, não o sistema"
+date: 2026-11-29 20:00:00 -0300
+categoria: Conceitos
+resumo: Em vez de quebrar uma senha, o atacante convence alguém a dizê-la.
+capa: { texto: "?!", cor: amarelo }
+relacionados: [golpe-falsa-central-sms, phishing-smishing-vishing]
 ---
 
 Engenharia social é o nome dado aos ataques que exploram o comportamento humano em vez de uma falha técnica. Em vez de quebrar uma senha, o atacante convence alguém a dizê-la.
