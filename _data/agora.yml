@@ -1,0 +1,10 @@
+# Seção "Neste momento" da página inicial.
+# Atualize a data e os itens sempre que mudar o que está estudando.
+atualizado: 2026-11-29
+itens:
+  - rotulo: Lendo
+    texto: Redes de Computadores, de Kurose e Ross
+  - rotulo: Usando
+    texto: Debian 13 como sistema principal
+  - rotulo: Cursando
+    texto: Pós-graduação em segurança da informação

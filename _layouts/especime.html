@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="artigo">
+  <header class="artigo-topo">
+    <p class="trilha"><a href="{{ '/especimes/' | relative_url }}">Espécimes</a> / nº {{ page.numero }}</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.resumo %}<p class="artigo-resumo">{{ page.resumo }}</p>{% endif %}
+  </header>
+  <div class="artigo-corpo">
+    <div class="texto">
+      {{ content }}
+    </div>
+    <div class="margem margem-especime">
+      {% include especime.html especime=page sem_legenda=true %}
+    </div>
+  </div>
+</article>
+<nav class="entre" aria-label="Espécimes">
+  <a href="{{ '/especimes/' | relative_url }}">Todos os espécimes</a>
+  <a href="{{ '/' | relative_url }}">Voltar ao início</a>
+</nav>

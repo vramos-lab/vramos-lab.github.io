@@ -1,0 +1,14 @@
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="marca" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="Principal">
+    <ul>
+      {%- assign secoes = "Notas:/notas/,Espécimes:/especimes/,Fichas:/fichas/,Sobre:/sobre/" | split: "," -%}
+      {%- for s in secoes -%}
+        {%- assign par = s | split: ":" -%}
+        <li><a href="{{ par[1] | relative_url }}"{% if page.url contains par[1] %} aria-current="page"{% endif %}>{{ par[0] }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</header>
+{% include micro.html %}

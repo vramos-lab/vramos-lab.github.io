@@ -1,0 +1,16 @@
+{%- assign notas = include.notas -%}
+{%- if notas.size > 0 -%}
+<ol class="notas">
+  {%- for n in notas %}
+  <li>
+    <p class="notas-meta"><time datetime="{{ n.date | date_to_xmlschema }}">{% include data.html data=n.date %}</time><br><span>{{ n.categoria | default: "Nota" }}</span></p>
+    <div>
+      <h3><a href="{{ n.url | relative_url }}">{{ n.title }}</a></h3>
+      {%- if n.resumo %}<p>{{ n.resumo }}</p>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- else -%}
+<p class="vazio">Ainda não há notas publicadas. Enquanto isso, leia as <a href="{{ '/fichas/' | relative_url }}">fichas</a> ou o <a href="{{ '/especimes/' | relative_url }}">espécime mais recente</a>.</p>
+{%- endif -%}

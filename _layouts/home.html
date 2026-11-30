@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{%- assign especime = site.especimes | sort: "numero" | last -%}
+<section class="abertura">
+  <div class="abertura-texto">
+    <h1>{{ site.description }}</h1>
+    {{ content }}
+  </div>
+  {%- if especime %}{% include especime.html especime=especime %}{% endif %}
+</section>
+
+<section class="agora" aria-labelledby="agora-t">
+  <div>
+    <h2 id="agora-t">Neste momento</h2>
+    <p>Atualizado em {% include data.html data=site.data.agora.atualizado formato="longo" %}</p>
+  </div>
+  <dl>
+    {%- for item in site.data.agora.itens %}
+    <div>
+      <dt>{{ item.rotulo }}</dt>
+      <dd>{{ item.texto }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+
+<section class="secao" aria-labelledby="notas-t">
+  <div class="secao-topo">
+    <h2 id="notas-t">Notas</h2>
+    {%- if site.posts.size > 5 %}<a href="{{ '/notas/' | relative_url }}">Ver todas as notas</a>{% endif %}
+  </div>
+  {% assign recentes = site.posts | slice: 0, 5 %}
+  {% include lista-notas.html notas=recentes %}
+</section>
+
+{% include micro.html %}
+
+<section class="secao" aria-labelledby="fichas-t">
+  <div class="secao-topo">
+    <div>
+      <h2 id="fichas-t">Fichas</h2>
+      <p>Um conceito por vez, em poucas linhas.</p>
+    </div>
+    <a href="{{ '/fichas/' | relative_url }}">Ver todas as fichas</a>
+  </div>
+  <dl class="fichas">
+    {%- assign fichas = site.fichas | sort: "title" -%}
+    {%- for f in fichas limit: 6 %}
+    <div>
+      <dt><a href="{{ f.url | relative_url }}">{{ f.title }}</a></dt>
+      <dd>{{ f.resumo }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>

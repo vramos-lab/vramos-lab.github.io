@@ -1,0 +1,20 @@
+---
+layout: default
+title: Fichas
+description: Conceitos de segurança digital explicados em poucas linhas.
+---
+<header class="lista-topo">
+  <h1>Fichas</h1>
+  <p>Um conceito por vez, em poucas linhas. Em ordem alfabética.</p>
+</header>
+<section class="lista" aria-label="Todas as fichas">
+  <dl class="fichas">
+    {%- assign fichas = site.fichas | sort: "title" -%}
+    {%- for f in fichas %}
+    <div>
+      <dt><a href="{{ f.url | relative_url }}">{{ f.title }}</a></dt>
+      <dd>{{ f.resumo }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>

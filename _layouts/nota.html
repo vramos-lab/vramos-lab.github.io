@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{%- assign palavras = content | number_of_words -%}
+{%- assign minutos = palavras | plus: 179 | divided_by: 180 | at_least: 1 -%}
+<article class="artigo">
+  <header class="artigo-topo">
+    <p class="trilha"><a href="{{ '/notas/' | relative_url }}">Notas</a> / {{ page.categoria | default: "Nota" }}</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.resumo %}<p class="artigo-resumo">{{ page.resumo }}</p>{% endif %}
+    <p class="artigo-meta">{{ site.author.name }}, <time datetime="{{ page.date | date_to_xmlschema }}">{% include data.html data=page.date formato="longo" %}</time>. Leitura de {{ minutos }} {% if minutos == 1 %}minuto{% else %}minutos{% endif %}.
+      {%- if page.ambiente %}<br>{{ page.ambiente }}{% endif %}</p>
+  </header>
+
+  <div class="artigo-corpo">
+    <div class="texto">
+      {{ content }}
+
+      {%- if page.fontes %}
+      {% include micro.html %}
+      <p class="rotulo">{% if page.fontes.size > 1 %}Fontes{% else %}Fonte{% endif %}</p>
+      <ul class="fontes">
+        {%- for f in page.fontes %}<li>{{ f | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+
+    {%- if page.margem or page.fichas or page.tags.size > 0 %}
+    <aside class="margem" aria-label="Notas de margem">
+      {%- for m in page.margem %}
+      <div>
+        <p class="rotulo">Nota de margem</p>
+        <p class="margem-nota">{{ m }}</p>
+      </div>
+      {%- endfor %}
+      {%- if page.fichas %}
+      <div>
+        <p class="rotulo">{% if page.fichas.size > 1 %}Fichas relacionadas{% else %}Ficha relacionada{% endif %}</p>
+        {%- for slug in page.fichas %}
+        {%- assign f = site.fichas | where: "slug", slug | first %}
+        {%- if f %}<p class="margem-ficha"><a href="{{ f.url | relative_url }}">{{ f.title }}</a></p>{% endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- if page.tags.size > 0 %}
+      <div>
+        <p class="rotulo">Assuntos</p>
+        <p class="margem-assuntos">{{ page.tags | join: ", " }}</p>
+      </div>
+      {%- endif %}
+    </aside>
+    {%- endif %}
+  </div>
+</article>
+
+<nav class="entre" aria-label="Entre notas">
+  {%- if page.previous %}<a href="{{ page.previous.url | relative_url }}">Nota anterior: {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {%- if page.next %}<a href="{{ page.next.url | relative_url }}">Próxima nota: {{ page.next.title }}</a>{% else %}<a href="{{ '/' | relative_url }}">Voltar ao início</a>{% endif %}
+</nav>

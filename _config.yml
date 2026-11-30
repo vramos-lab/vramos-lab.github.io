@@ -1,0 +1,54 @@
+title: Vinícius Ramos
+description: Segurança digital escrita por quem atende a vítima no dia seguinte ao golpe.
+lang: pt-BR
+locale: pt_BR
+url: https://vramos-lab.github.io
+baseurl: ""
+timezone: America/Sao_Paulo
+
+author:
+  name: Vinícius Ramos
+
+# Links do rodapé. Deixe em branco o que não quiser exibir.
+links:
+  github: https://github.com/vramos-lab
+  linkedin: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+permalink: /notas/:year/:title/
+
+collections:
+  fichas:
+    output: true
+    permalink: /fichas/:name/
+  especimes:
+    output: true
+    permalink: /especimes/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: nota }
+  - scope: { path: "", type: fichas }
+    values: { layout: ficha }
+  - scope: { path: "", type: especimes }
+    values: { layout: especime }
+  - scope: { path: "" }
+    values: { layout: pagina }
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

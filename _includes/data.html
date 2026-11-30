@@ -1,0 +1,7 @@
+{%- assign d = include.data -%}
+{%- assign m = d | date: "%-m" | minus: 1 -%}
+{%- if include.formato == "longo" -%}
+{{ d | date: "%-d" }} de {{ site.data.meses.longo[m] }} de {{ d | date: "%Y" }}
+{%- else -%}
+{{ d | date: "%-d" }} {{ site.data.meses.curto[m] }} {{ d | date: "%Y" }}
+{%- endif -%}
