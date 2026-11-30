@@ -1,68 +1,76 @@
 # vramos-lab.github.io
 
-Site pessoal de Vinícius Ramos sobre segurança digital e golpes, publicado com Jekyll no GitHub Pages.
+Código do site [vramos-lab.github.io](https://vramos-lab.github.io), sobre segurança digital e golpes. Feito com Jekyll e publicado pelo GitHub Pages.
 
-## Como o conteúdo está organizado
+## Estrutura
 
-Tudo é **artigo**, em `_posts/`. Cada artigo tem um tema:
-
-| Tema | Página |
-|---|---|
-| Golpes | `/golpes/` |
-| Laboratório | `/laboratorio/` |
-| Conceitos | `/conceitos/` |
-
-Rascunhos ficam em `_drafts/` e não aparecem no site. A página Sobre é `sobre.md`, e o "Estudando agora" da página inicial vem de `_data/agora.yml`.
-
-O visual fica em `assets/css/site.css`. As fontes (Bricolage Grotesque e Instrument Sans) estão em `assets/fonts/`, então o site não faz nenhuma requisição ao Google.
-
-## Publicar um artigo
-
-Crie um arquivo em `_posts/` com o nome `AAAA-MM-DD-titulo-curto.md`:
-
-```markdown
----
-title: Título do artigo
-categoria: Conceitos            # Golpes, Laboratório ou Conceitos
-resumo: Uma frase que aparece abaixo do título e no destaque.
-capa: { texto: DNS, cor: azul } # palavra curta; cor: coral, azul, amarelo, lilas, menta ou tinta
-relacionados: [handshake-tcp]   # opcional: nome do arquivo sem a data e sem .md
-margem:                         # opcional: notas ao lado do texto
-  - Uma observação curta.
-fontes:                         # opcional
-  - Autor, *Título*, capítulo.
----
-
-Texto em Markdown. Use `## Subtítulo` para as seções.
+```
+_posts/      artigos publicados
+_drafts/     rascunhos (não aparecem no site)
+_layouts/    modelos de página
+_includes/   trechos reutilizados nos modelos
+_data/       dados da seção "Estudando agora"
+assets/      CSS e fontes
+golpes/, laboratorio/, conceitos/, artigos/   páginas de listagem
+sobre.md     página Sobre
 ```
 
-O artigo mais recente aparece em destaque na página inicial. Para fixar outro, coloque `destaque: true` nele (e tire dos demais).
+## Novo artigo
 
-### Artigos de golpe
+Crie um arquivo em `_posts/` com o nome `AAAA-MM-DD-titulo.md`:
 
-Artigos de golpe podem ter o raio-x da mensagem, que aparece no topo do texto e no destaque da página inicial:
+```yaml
+---
+title: Título do artigo
+categoria: Conceitos
+resumo: Uma frase de apresentação.
+capa: { texto: DNS, cor: azul }
+---
+```
 
-```markdown
-mensagem_origem: Mensagem de texto de BANCO-ALERTA
-mensagem: 'Texto da mensagem com os trechos suspeitos entre <mark>marcas</mark>.'
+Depois do cabeçalho, escreva o texto em Markdown.
+
+| Campo | Obrigatório | Valores |
+|---|---|---|
+| `title` | sim | título do artigo |
+| `categoria` | sim | `Golpes`, `Laboratório` ou `Conceitos` |
+| `resumo` | não | frase exibida abaixo do título |
+| `capa` | não | `texto`: palavra curta; `cor`: `coral`, `azul`, `amarelo`, `lilas`, `menta` ou `tinta` |
+| `destaque` | não | `true` para fixar o artigo no destaque da página inicial |
+| `relacionados` | não | lista com o nome de outros artigos, sem a data e sem `.md` |
+| `margem` | não | lista de notas exibidas ao lado do texto |
+| `fontes` | não | lista de referências |
+| `ambiente` | não | ambiente usado no laboratório |
+
+Sem `destaque`, a página inicial destaca o artigo mais recente.
+
+### Mensagem de golpe
+
+Artigos sobre golpes podem exibir a mensagem analisada, com os trechos suspeitos marcados:
+
+```yaml
+mensagem_origem: Mensagem de texto
+mensagem: 'Texto com os trechos suspeitos entre <mark> e </mark>.'
 sinais:
   - nome: O remetente
     texto: pode ser falsificado.
 ```
 
-Nunca use nome de banco real, dados de clientes ou detalhes de casos atendidos. Escreva endereços maliciosos com `[.]` no lugar do ponto.
+## Rodar localmente
 
-## Ver o site no seu computador antes de publicar
-
-No Debian 13:
+No Debian:
 
 ```bash
 sudo apt install jekyll ruby-jekyll-feed ruby-jekyll-seo-tag ruby-jekyll-sitemap
 JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve --drafts
 ```
 
-Abra http://localhost:4000. O `--drafts` mostra também os rascunhos.
+O site fica disponível em http://localhost:4000. A opção `--drafts` inclui os rascunhos.
 
-## Publicar
+## Publicação
 
-Todo `git push` na branch `main` atualiza o site em cerca de um minuto.
+Cada push na branch `main` publica o site automaticamente.
+
+## Fontes tipográficas
+
+Bricolage Grotesque e Instrument Sans, sob a SIL Open Font License 1.1. As licenças estão em `assets/fonts/LICENCAS.txt`.
