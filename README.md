@@ -6,7 +6,6 @@ Código do site [vramos-lab.github.io](https://vramos-lab.github.io), sobre segu
 
 ```
 _posts/      artigos publicados
-_drafts/     rascunhos (não aparecem no site)
 _layouts/    modelos de página
 _includes/   trechos reutilizados nos modelos
 _data/       dados da seção "Estudando agora"
@@ -55,17 +54,6 @@ sinais:
   - nome: O remetente
     texto: pode ser falsificado.
 ```
-
-## Rodar localmente
-
-No Debian:
-
-```bash
-sudo apt install jekyll ruby-jekyll-feed ruby-jekyll-seo-tag ruby-jekyll-sitemap
-JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve --drafts
-```
-
-O site fica disponível em http://localhost:4000. A opção `--drafts` inclui os rascunhos.
 
 ## Publicação
 
